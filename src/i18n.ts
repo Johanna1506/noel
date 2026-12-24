@@ -1,0 +1,73 @@
+import type { Lang } from './config/participants'
+
+const nbsp = '\u00a0'
+
+const fr = {
+  hello: 'Bonjour',
+  calendarTitle: `Où partons-nous ensemble${nbsp}?`,
+  calendarIntro: "Une case par jour jusqu'au 2 janvier. Ton vote reste secret.",
+  open: 'Ouvrir',
+  voted: 'Voté',
+  closed: 'Fermée',
+  calendar: 'Calendrier',
+  yesterday: `Résultat d'hier${nbsp}:`,
+  pickOne: 'Choisis une seule réponse.',
+  submit: 'Valider mon vote',
+  sending: 'Envoi…',
+  openToday: "Ouverte aujourd'hui seulement, jusqu'à minuit.",
+  openTodayLast: "Ouverte aujourd'hui seulement.",
+  waiting: "Le résultat d'hier arrive. Reviens dans un petit moment.",
+  sendError: "Ton vote n'est pas parti. Vérifie ta connexion et réessaie.",
+  thanks: (name: string) => `C'est noté, ${name}${nbsp}!`,
+  thanksText: `Ton vote reste secret. Reviens demain${nbsp}: une nouvelle case t'attend.`,
+  thanksLast: 'Ton vote reste secret. Rendez-vous le 3 janvier pour la grande révélation.',
+  yourChoice: 'Ton choix',
+  yourDates: 'Tes dates',
+  progress: (n: number) => `Case ${n} sur 9`,
+  backToCalendar: 'Retour au calendrier',
+  patience: 'Encore un peu de patience',
+  opensOn: (date: string) => `Cette case s'ouvrira le ${date}.`,
+  meanwhile: "En attendant, celle d'aujourd'hui t'attend.",
+  openTodayDoor: 'Ouvrir la case du jour',
+  ariaOpen: (date: string) => `${date}${nbsp}: ouvrir la question du jour`,
+  ariaVoted: (date: string) => `${date}${nbsp}: vote enregistré`,
+  ariaClosed: (date: string) => `${date}${nbsp}: fermée`,
+  ariaLocked: (date: string) => `${date}${nbsp}: pas encore ouverte`,
+}
+
+const en: typeof fr = {
+  hello: 'Hi',
+  calendarTitle: 'Where are we going together?',
+  calendarIntro: 'One door a day until January 2. Your vote stays secret.',
+  open: 'Open',
+  voted: 'Voted',
+  closed: 'Closed',
+  calendar: 'Calendar',
+  yesterday: "Yesterday's result:",
+  pickOne: 'Pick one answer.',
+  submit: 'Submit my vote',
+  sending: 'Sending…',
+  openToday: 'Open today only, until midnight.',
+  openTodayLast: 'Open today only.',
+  waiting: "Yesterday's result is on its way. Come back in a little while.",
+  sendError: "Your vote didn't go through. Check your connection and try again.",
+  thanks: (name: string) => `Got it, ${name}!`,
+  thanksText: 'Your vote stays secret. Come back tomorrow: a new door is waiting for you.',
+  thanksLast: 'Your vote stays secret. See you on January 3 for the big reveal.',
+  yourChoice: 'Your choice',
+  yourDates: 'Your dates',
+  progress: (n: number) => `Door ${n} of 9`,
+  backToCalendar: 'Back to the calendar',
+  patience: 'Just a little more patience',
+  opensOn: (date: string) => `This door opens on ${date}.`,
+  meanwhile: "In the meantime, today's door is waiting for you.",
+  openTodayDoor: "Open today's door",
+  ariaOpen: (date: string) => `${date}: open today's question`,
+  ariaVoted: (date: string) => `${date}: vote saved`,
+  ariaClosed: (date: string) => `${date}: closed`,
+  ariaLocked: (date: string) => `${date}: not open yet`,
+}
+
+export type Strings = typeof fr
+
+export const STRINGS: Record<Lang, Strings> = { fr, en }

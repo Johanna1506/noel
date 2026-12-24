@@ -1,0 +1,114 @@
+.header {
+  padding: 24px 20px 21px;
+}
+
+.hello {
+  margin: 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.hello strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.title {
+  margin: 12px 0 0;
+  font-family: var(--title);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.intro {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.mosaic {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 390 / 648;
+}
+
+.cell {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(21, 23, 42, 0.5);
+}
+
+.pill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.pillBottom {
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+}
+
+.pillTop {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.done {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 15px;
+}
+
+.open {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  background: var(--navy);
+  color: var(--page);
+  font-size: 14px;
+}
+
+.openLight {
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.lock {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(26, 28, 46, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lockLight {
+  background: rgba(245, 224, 200, 0.2);
+}

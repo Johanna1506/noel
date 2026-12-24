@@ -1,0 +1,10 @@
+.art {
+  flex: none;
+  display: block;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.art svg {
+  display: block;
+}

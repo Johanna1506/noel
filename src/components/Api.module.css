@@ -1,0 +1,44 @@
+.api {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.api :global(.api-tail) {
+  transform-box: view-box;
+  transform-origin: 82px 112px;
+  animation: wag 0.45s ease-in-out infinite;
+}
+
+.api :global(.api-head) {
+  transform-box: view-box;
+  transform-origin: 60px 62px;
+  animation: tilt 2.4s ease-in-out infinite;
+}
+
+@keyframes wag {
+  0%,
+  100% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes tilt {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .api :global(.api-tail),
+  .api :global(.api-head) {
+    animation: none;
+  }
+}
