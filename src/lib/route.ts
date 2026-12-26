@@ -1,13 +1,21 @@
 import { useEffect, useState } from 'react'
 import { isDay, type Day } from '../config/days'
 
-export type Route = { name: 'calendar' } | { name: 'question'; day: Day } | { name: 'thanks'; day: Day }
+export type Route =
+  | { name: 'calendar' }
+  | { name: 'question'; day: Day }
+  | { name: 'thanks'; day: Day }
+  | { name: 'votes'; day: Day }
 
 function parse(hash: string): Route {
-  const match = /^#\/(case|merci)\/(\d)$/.exec(hash)
+  const match = /^#\/(case|merci|votes)\/(\d)$/.exec(hash)
   if (match) {
     const day = Number(match[2])
-    if (isDay(day)) return match[1] === 'case' ? { name: 'question', day } : { name: 'thanks', day }
+    if (isDay(day)) {
+      if (match[1] === 'case') return { name: 'question', day }
+      if (match[1] === 'votes') return { name: 'votes', day }
+      return { name: 'thanks', day }
+    }
   }
   return { name: 'calendar' }
 }
@@ -15,6 +23,7 @@ function parse(hash: string): Route {
 export function href(route: Route): string {
   if (route.name === 'question') return `#/case/${route.day}`
   if (route.name === 'thanks') return `#/merci/${route.day}`
+  if (route.name === 'votes') return `#/votes/${route.day}`
   return '#/'
 }
 

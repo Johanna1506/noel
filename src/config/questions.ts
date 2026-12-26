@@ -200,9 +200,13 @@ export const splitAnswer = (answer: string | undefined): string[] => (answer ? a
 export function answerLabels(day: Day, results: Results, answer: string, lang: Lang): string | null {
   const ids = splitAnswer(answer)
   const labels = (QUESTIONS[day](results)?.options ?? []).filter((o) => ids.includes(o.id)).map((o) => o.label[lang])
-  if (labels.length === 0) return null
-  if (labels.length === 1) return labels[0]
-  return `${labels.slice(0, -1).join(', ')}${lang === 'fr' ? ' et ' : ' and '}${labels[labels.length - 1]}`
+  return labels.length === 0 ? null : listText(labels, lang)
+}
+
+/** « a, b et c » (ou « a, b and c »). */
+export function listText(items: string[], lang: Lang): string {
+  if (items.length <= 1) return items[0] ?? ''
+  return `${items.slice(0, -1).join(', ')}${lang === 'fr' ? ' et ' : ' and '}${items[items.length - 1]}`
 }
 
 export function resultText(day: Day, results: Results, lang: Lang): string | null {

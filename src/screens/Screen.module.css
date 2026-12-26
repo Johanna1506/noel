@@ -376,3 +376,37 @@
   flex-direction: column;
   gap: 8px;
 }
+
+/* Page des votes d'une case passée */
+
+.tally {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option.static {
+  cursor: default;
+}
+
+.option.empty {
+  opacity: 0.55;
+}
+
+.count {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--page);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spaced {
+  margin-top: 14px;
+}

@@ -84,12 +84,17 @@ function Cell({ day, participant, voted, now }: { day: Day; participant: Partici
     </>
   )
 
+  // Une case passée mène aux votes de chacun.
   if (state === 'past') {
     return (
-      <div className={styles.cell} style={position} role="img" aria-label={voted ? t.ariaVoted(label) : t.ariaClosed(label)}>
+      <a className={styles.cell} style={position} href={href({ name: 'votes', day })} aria-label={t.ariaVotes(label)}>
         {picture}
-        {voted ? donePill(t.voted, true) : donePill(t.closed, false)}
-      </div>
+        <div aria-hidden="true" className={styles.overlay} />
+        <span className={`${styles.pill} ${pillClass} ${styles.done}`} style={pillStyle}>
+          {t.seeVotes}
+          <ArrowIcon />
+        </span>
+      </a>
     )
   }
 

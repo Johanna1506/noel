@@ -10,6 +10,7 @@ import { InvalidLinkScreen } from './screens/InvalidLinkScreen'
 import { LockedScreen } from './screens/LockedScreen'
 import { QuestionScreen } from './screens/QuestionScreen'
 import { ThanksScreen } from './screens/ThanksScreen'
+import { VotesScreen } from './screens/VotesScreen'
 
 type State =
   | { status: 'loading' }
@@ -75,6 +76,10 @@ export function App() {
   if (route.name === 'thanks') {
     const answer = votes[route.day]
     if (answer) return <ThanksScreen day={route.day} participant={participant} results={results} answer={answer} />
+  }
+
+  if (route.name === 'votes' && dayState(route.day, current) === 'past') {
+    return <VotesScreen key={route.day} day={route.day} participant={participant} results={results} token={token} />
   }
 
   return <Calendar participant={participant} votes={votes} now={current} />

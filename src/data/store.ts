@@ -6,6 +6,9 @@ import { supabaseStore } from './supabaseStore'
 
 export type Votes = Partial<Record<Day, string>>
 
+/** Le vote d'une personne pour une case passée. */
+export type DayVote = { participantId: string; answer: string }
+
 export interface VoteStore {
   /** Le participant qui correspond au code de son QR code, ou null. */
   whoAmI(token: string): Promise<Participant | null>
@@ -15,6 +18,8 @@ export interface VoteStore {
   castVote(token: string, day: Day, answer: string): Promise<void>
   /** Les gagnants saisis par Johanna, case par case. */
   results(): Promise<Results>
+  /** Qui a voté quoi, seulement pour une case fermée. */
+  dayVotes(token: string, day: Day): Promise<DayVote[]>
 }
 
 /**

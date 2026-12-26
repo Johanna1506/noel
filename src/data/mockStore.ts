@@ -1,8 +1,8 @@
 import { DAYS, dayState, openDay, type Day } from '../config/days'
 import { PARTICIPANTS, type Participant } from '../config/participants'
-import type { Results } from '../config/questions'
+import { QUESTIONS, type Results } from '../config/questions'
 import { now } from '../lib/clock'
-import type { VoteStore, Votes } from './store'
+import type { DayVote, VoteStore, Votes } from './store'
 
 /** Mêmes codes que dans supabase/schema.sql. */
 export const MOCK_TOKENS: Record<string, string> = {
@@ -66,5 +66,30 @@ export const mockStore: VoteStore = {
       if (shown && MOCK_RESULTS[day]) known[day as Day] = MOCK_RESULTS[day]
     }
     return known
+  },
+
+  /** Votes fictifs des autres, et le vrai vote de la personne si elle a voté dans ce navigateur. */
+  async dayVotes(token, day) {
+    const me = MOCK_TOKENS[token]
+    if (!me) throw new Error('Participant inconnu')
+    if (dayState(day, now()) !== 'past') return []
+    const results = await mockStore.results()
+    const ids = (QUESTIONS[day](results)?.options ?? []).map((o) => o.id)
+    const winner = results[day] ?? ids[0]
+    if (!winner) return []
+    const others = ids.filter((id) => id !== winner)
+    const votes: DayVote[] = []
+    PARTICIPANTS.forEach((p, i) => {
+      if (p.id === me) {
+        const mine = read(token)[day]
+        if (mine) votes.push({ participantId: p.id, answer: mine })
+        return
+      }
+      if (p.id === 'jonathan' && day % 2 === 0) return
+      const other = others[(i + day) % Math.max(others.length, 1)] ?? winner
+      const answer = i % 2 === 0 ? winner : other
+      votes.push({ participantId: p.id, answer: day === 1 && i % 3 === 0 ? `${winner},${other}` : answer })
+    })
+    return votes
   },
 }

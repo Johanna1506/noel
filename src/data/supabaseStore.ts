@@ -2,7 +2,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { isDay } from '../config/days'
 import { PARTICIPANTS } from '../config/participants'
 import type { Results } from '../config/questions'
-import type { VoteStore, Votes } from './store'
+import type { DayVote, VoteStore, Votes } from './store'
 
 let client: SupabaseClient | null = null
 
@@ -42,5 +42,13 @@ export const supabaseStore: VoteStore = {
     const { data, error } = await db().from('results').select('day, answer')
     if (error) throw error
     return byDay(data as DayRow[] | null) as Results
+  },
+
+  async dayVotes(token, day) {
+    const { data, error } = await db().rpc('day_votes', { p_token: token, p_day: day })
+    if (error) throw error
+    return ((data as { participant_id: string; answer: string }[] | null) ?? []).map(
+      (row): DayVote => ({ participantId: row.participant_id, answer: row.answer }),
+    )
   },
 }

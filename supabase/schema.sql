@@ -1,6 +1,7 @@
 -- Site de vote de Noël : tables, règles de sécurité et fonctions.
 -- À exécuter une fois dans l'éditeur SQL de Supabase.
 -- Le site n'accède jamais directement aux votes : il passe par les fonctions ci-dessous.
+-- Une fois une case fermée, day_votes montre à tous qui a voté quoi.
 
 create table public.participants (
   id text primary key,
@@ -84,6 +85,22 @@ begin
 end;
 $$;
 
+-- Qui a voté quoi, pour une case fermée. Tant que la case est ouverte, la fonction ne renvoie rien.
+create or replace function public.day_votes(p_token text, p_day smallint)
+returns table (participant_id text, answer text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select v.participant_id, v.answer
+  from public.votes v
+  where v.day = p_day
+    and exists (select 1 from public.participants p where p.token = p_token)
+    and (now() at time zone 'Europe/Paris')::date >= date '2026-12-25' + (p_day - 1)
+    and not public.day_is_open(p_day);
+$$;
+
 revoke execute on function public.day_is_open(smallint) from public, anon, authenticated;
 revoke execute on function public.who_am_i(text) from public;
 revoke execute on function public.my_votes(text) from public;
@@ -91,6 +108,8 @@ revoke execute on function public.cast_vote(text, smallint, text) from public;
 grant execute on function public.who_am_i(text) to anon;
 grant execute on function public.my_votes(text) to anon;
 grant execute on function public.cast_vote(text, smallint, text) to anon;
+revoke execute on function public.day_votes(text, smallint) from public;
+grant execute on function public.day_votes(text, smallint) to anon;
 
 -- Dépouillement, à lire depuis l'éditeur SQL. Invisible pour le site.
 -- En case 1, une réponse peut contenir plusieurs dates (« 16-17-janv,30-31-janv ») : chaque date compte une voix.
