@@ -73,7 +73,7 @@ export const mockStore: VoteStore = {
     const me = MOCK_TOKENS[token]
     if (!me) throw new Error('Participant inconnu')
     if (dayState(day, now()) !== 'past') return []
-    const results = await mockStore.results()
+    const results = await mockStore.results(token)
     const ids = (QUESTIONS[day](results)?.options ?? []).map((o) => o.id)
     const winner = results[day] ?? ids[0]
     if (!winner) return []

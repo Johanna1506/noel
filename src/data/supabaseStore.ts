@@ -1,7 +1,9 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { isDay } from '../config/days'
+import { DAYS, dayState, isDay } from '../config/days'
 import { PARTICIPANTS } from '../config/participants'
 import type { Results } from '../config/questions'
+import { now } from '../lib/clock'
+import { computeWinner } from '../lib/winner'
 import type { DayVote, VoteStore, Votes } from './store'
 
 let client: SupabaseClient | null = null
@@ -38,10 +40,19 @@ export const supabaseStore: VoteStore = {
     if (error) throw error
   },
 
-  async results() {
+  async results(token) {
     const { data, error } = await db().from('results').select('day, answer')
     if (error) throw error
-    return byDay(data as DayRow[] | null) as Results
+    const typed = byDay(data as DayRow[] | null) as Results
+    const current = now()
+    const past = DAYS.filter((day) => dayState(day, current) === 'past')
+    const votes = await Promise.all(past.map((day) => supabaseStore.dayVotes(token, day)))
+    const results: Results = {}
+    past.forEach((day, i) => {
+      const winner = typed[day] ?? computeWinner(day, votes[i], results)
+      if (winner) results[day] = winner
+    })
+    return results
   },
 
   async dayVotes(token, day) {

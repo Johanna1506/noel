@@ -16,8 +16,8 @@ export interface VoteStore {
   myVotes(token: string): Promise<Votes>
   /** Enregistre ou remplace le vote du jour. Refusé si la case n'est pas ouverte. */
   castVote(token: string, day: Day, answer: string): Promise<void>
-  /** Les gagnants saisis par Johanna, case par case. */
-  results(): Promise<Results>
+  /** Le gagnant de chaque case passée, calculé d'après les votes (ou saisi par Johanna dans `results`). */
+  results(token: string): Promise<Results>
   /** Qui a voté quoi, seulement pour une case fermée. */
   dayVotes(token: string, day: Day): Promise<DayVote[]>
 }

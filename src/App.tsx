@@ -25,7 +25,7 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([store.whoAmI(token), store.myVotes(token), store.results()])
+    Promise.all([store.whoAmI(token), store.myVotes(token), store.results(token)])
       .then(([participant, votes, results]) => {
         if (cancelled) return
         setState(participant ? { status: 'ready', participant, votes, results } : { status: 'invalid' })
