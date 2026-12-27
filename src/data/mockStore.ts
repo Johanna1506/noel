@@ -19,10 +19,10 @@ const MOCK_RESULTS: Results = {
   1: '23-24-janv',
   2: 'spa',
   3: 'espagne',
-  4: 'hondarribia',
-  5: 'pintxos',
+  4: 'rose',
+  5: 'hondarribia',
   6: 'maison',
-  7: 'rose',
+  7: 'pintxos',
   8: 'pili-pili',
   9: 'jonathan',
 }

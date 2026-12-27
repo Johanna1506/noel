@@ -36,7 +36,10 @@ export function QuestionScreen({ day, participant, results, previous, onSubmit }
   const lang = participant.lang
   const t = STRINGS[lang]
   const question = QUESTIONS[day](results)
-  const [picked, setPicked] = useState<string[]>(splitAnswer(previous))
+  // Une réponse enregistrée qui ne fait pas partie des choix du jour est ignorée.
+  const [picked, setPicked] = useState<string[]>(() =>
+    splitAnswer(previous).filter((id) => question?.options.some((o) => o.id === id)),
+  )
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
   const yesterday = day > 1 ? resultText((day - 1) as Day, results, lang) : null

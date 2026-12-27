@@ -133,7 +133,17 @@ export const QUESTIONS: Record<Day, (r: Results) => Question | null> = {
     ],
   }),
 
-  4: (r) => {
+  4: () => ({
+    title: t(`Qui sera la nounou officielle d'Api${nbsp}?`, "Who'll be Api's official nanny?"),
+    faces: true,
+    api: {
+      idle: t(`Wouf${nbsp}!`, 'Woof!'),
+      picked: t(`{name}${nbsp}? Wouf wouf, j’adore${nbsp}!`, '{name}? Woof woof, I love it!'),
+    },
+    options: people,
+  }),
+
+  5: (r) => {
     const mood = r[2]
     const country = r[3]
     if (!mood || !country || !PLACES[country]) return null
@@ -148,12 +158,6 @@ export const QUESTIONS: Record<Day, (r: Results) => Question | null> = {
     }
   },
 
-  5: (r) => {
-    const options = r[4] ? PROGRAMME[r[4]] : undefined
-    if (!options) return null
-    return { title: t(`Et samedi, c'est quoi le programme${nbsp}?`, "So what's the plan for Saturday?"), options }
-  },
-
   6: () => ({
     title: t(`Où est-ce qu'on va ronfler${nbsp}?`, 'Where are we going to snore?'),
     help: t('Choisis une seule réponse. Partout, Api est la bienvenue.', 'Pick one answer. Api is welcome everywhere.'),
@@ -165,15 +169,11 @@ export const QUESTIONS: Record<Day, (r: Results) => Question | null> = {
     ],
   }),
 
-  7: () => ({
-    title: t(`Qui sera la nounou officielle d'Api${nbsp}?`, "Who'll be Api's official nanny?"),
-    faces: true,
-    api: {
-      idle: t(`Wouf${nbsp}! Choisis bien${nbsp}: je cours vite et je mâchouille tout.`, 'Woof! Choose wisely: I run fast and I chew everything.'),
-      picked: t(`{name}${nbsp}? Wouf wouf, j’adore${nbsp}!`, '{name}? Woof woof, I love it!'),
-    },
-    options: people,
-  }),
+  7: (r) => {
+    const options = r[5] ? PROGRAMME[r[5]] : undefined
+    if (!options) return null
+    return { title: t(`Et samedi, c'est quoi le programme${nbsp}?`, "So what's the plan for Saturday?"), options }
+  },
 
   8: () => ({
     title: t(`Quel jeu va déclencher la première dispute${nbsp}?`, 'Which game will start the first argument?'),
