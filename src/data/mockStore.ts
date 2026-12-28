@@ -16,8 +16,8 @@ export const MOCK_TOKENS: Record<string, string> = {
 
 /** Gagnants fictifs, révélés au fil des jours simulés. */
 const MOCK_RESULTS: Results = {
-  1: '23-24-janv',
-  2: 'spa',
+  1: '20-21-mars',
+  2: 'nature',
   3: 'espagne',
   4: 'rose',
   5: 'hondarribia',

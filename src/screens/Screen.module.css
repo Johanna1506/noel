@@ -410,3 +410,9 @@
 .spaced {
   margin-top: 14px;
 }
+
+.detail {
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--navy);
+}

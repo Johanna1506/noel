@@ -111,6 +111,7 @@ export function QuestionScreen({ day, participant, results, previous, onSubmit }
                     <span className={styles.optionText}>
                       <span className={styles.optionLabel}>{option.label[lang]}</span>
                       {option.caption && <span className={styles.caption}>{option.caption[lang]}</span>}
+                      {option.detail && <span className={`${styles.caption} ${styles.detail}`}>{option.detail[lang]}</span>}
                     </span>
                     <Check on={on} />
                   </label>

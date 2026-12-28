@@ -9,6 +9,8 @@ export type Option = {
   label: Text
   /** Petite phrase sous le libellé. */
   caption?: Text
+  /** Deuxième petite ligne, par exemple la durée de route. */
+  detail?: Text
   art?: ArtId
   /** Texte affiché dans « Résultat d'hier », si différent du libellé. */
   result?: Text
@@ -46,8 +48,10 @@ type Place = Option & { moods: string[] }
 /** Villes de la case 4, avec les ambiances de la case 2 où elles sont proposées. */
 const PLACES: Record<string, Place[]> = {
   espagne: [
-    { id: 'hondarribia', label: t('Hondarribia', 'Hondarribia'), caption: t('Maisons colorées, juste après la frontière', 'Colourful houses just over the border'), art: 'hondarribia', moods: ['nature', 'mer', 'spa'] },
-    { id: 'haro', label: t('Haro', 'Haro'), caption: t('Le pays du vin de la Rioja', 'Rioja wine country'), art: 'haro', moods: ['nature', 'spa', 'culture'] },
+    { id: 'hondarribia', label: t('Hondarribia', 'Hondarribia'), caption: t('Maisons colorées, juste après la frontière', 'Colourful houses just over the border'), detail: t(`À 2${nbsp}h${nbsp}25 de Bordeaux en voiture`, '2 hr 25 min drive from Bordeaux'), art: 'hondarribia', moods: ['nature', 'mer', 'spa'] },
+    { id: 'haro', label: t('Haro', 'Haro'), caption: t('Le pays du vin de la Rioja', 'Rioja wine country'), detail: t(`À 4${nbsp}h${nbsp}10 de Bordeaux en voiture`, '4 hr 10 min drive from Bordeaux'), art: 'haro', moods: ['nature', 'spa', 'culture'] },
+    { id: 'baztan', label: t('Vallée du Baztán', 'Baztán Valley'), caption: t('Forêts, cascades et grotte des sorcières', "Forests, waterfalls and the witches' cave"), detail: t(`À 2${nbsp}h${nbsp}55 de Bordeaux en voiture`, '2 hr 55 min drive from Bordeaux'), art: 'baztan', moods: ['nature'] },
+    { id: 'jaca', label: t('Jaca', 'Jaca'), caption: t('Montagnes, neige et monastère sous la roche', 'Mountains, snow and a monastery under the rock'), detail: t(`À 4${nbsp}h de Bordeaux en voiture`, '4 hr drive from Bordeaux'), art: 'jaca', moods: ['nature'] },
     { id: 'burgos', label: t('Burgos', 'Burgos'), caption: t('Une cathédrale qui en jette', 'A cathedral that steals the show'), art: 'burgos', moods: ['spa', 'culture'] },
     { id: 'bilbao', label: t('Bilbao', 'Bilbao'), caption: t('Le Guggenheim et les pintxos', 'The Guggenheim and pintxos'), art: 'bilbao', moods: ['mer', 'spa', 'culture'] },
   ],
